@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="LeroyMerlinKruchDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="Furnitures">
+    <Key>
+      <PropertyRef Name="FurnitureID" />
+    </Key>
+    <Property Name="FurnitureID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Material" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TypeID" Type="Int32" Nullable="false" />
+    <Property Name="Style" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="StockQuantity" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="FurnitureTypes" Relationship="Self.FK_Furnitures_FurnitureTypes" FromRole="Furnitures" ToRole="FurnitureTypes" />
+  </EntityType>
+  <EntityType Name="FurnitureTypes">
+    <Key>
+      <PropertyRef Name="TypeID" />
+    </Key>
+    <Property Name="TypeID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TypeName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Furnitures" Relationship="Self.FK_Furnitures_FurnitureTypes" FromRole="FurnitureTypes" ToRole="Furnitures" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <Association Name="FK_Furnitures_FurnitureTypes">
+    <End Role="FurnitureTypes" Type="Self.FurnitureTypes" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Furnitures" Type="Self.Furnitures" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FurnitureTypes">
+        <PropertyRef Name="TypeID" />
+      </Principal>
+      <Dependent Role="Furnitures">
+        <PropertyRef Name="TypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="LeroyMerlinKruchDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Furnitures" EntityType="Self.Furnitures" />
+    <EntitySet Name="FurnitureTypes" EntityType="Self.FurnitureTypes" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <AssociationSet Name="FK_Furnitures_FurnitureTypes" Association="Self.FK_Furnitures_FurnitureTypes">
+      <End Role="FurnitureTypes" EntitySet="FurnitureTypes" />
+      <End Role="Furnitures" EntitySet="Furnitures" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

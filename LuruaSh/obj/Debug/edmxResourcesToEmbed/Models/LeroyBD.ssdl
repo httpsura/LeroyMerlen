@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище LeroyMerlinKruchDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Furnitures">
+    <Key>
+      <PropertyRef Name="FurnitureID" />
+    </Key>
+    <Property Name="FurnitureID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Material" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="TypeID" Type="int" Nullable="false" />
+    <Property Name="Style" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="StockQuantity" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="FurnitureTypes">
+    <Key>
+      <PropertyRef Name="TypeID" />
+    </Key>
+    <Property Name="TypeID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TypeName" Type="nvarchar" MaxLength="100" Nullable="false" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <Association Name="FK_Furnitures_FurnitureTypes">
+    <End Role="FurnitureTypes" Type="Self.FurnitureTypes" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="Furnitures" Type="Self.Furnitures" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="FurnitureTypes">
+        <PropertyRef Name="TypeID" />
+      </Principal>
+      <Dependent Role="Furnitures">
+        <PropertyRef Name="TypeID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище LeroyMerlinKruchDBModelContainer">
+    <EntitySet Name="Furnitures" EntityType="Self.Furnitures" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="FurnitureTypes" EntityType="Self.FurnitureTypes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_Furnitures_FurnitureTypes" Association="Self.FK_Furnitures_FurnitureTypes">
+      <End Role="FurnitureTypes" EntitySet="FurnitureTypes" />
+      <End Role="Furnitures" EntitySet="Furnitures" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
